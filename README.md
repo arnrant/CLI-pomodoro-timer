@@ -8,4 +8,4 @@ A simple Python Pomodoro timer that runs in your terminal.
 
 ## Usage
 ```bash
-python pomodoro.py
+python timer.py
