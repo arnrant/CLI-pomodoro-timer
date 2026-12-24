@@ -1,33 +1,38 @@
 import subprocess
 import os
+import sys
 
-os.system('cls' if os.name == 'nt' else 'clear')
+def ask_number(question):
+    while True:
+        answer = input(question)
+        if answer.isdecimal() and int(answer) > 0:
+            return int(answer)
+        print("Please enter a whole number above 0")
 
-print("=================================")
-print("=====Terminal Pomodoro timer=====")
-print("=================================")
+def timer(minutes, title):
+    code = "from termdown.cli import main; main()"
+    subprocess.run([sys.executable, "-c", code, f"{minutes}m", "-T", title])
+
+os.system("cls" if os.name == "nt" else "clear")
+
+print("===== Terminal Pomodoro timer =====")
 print("Q to skip block/break")
 print()
-study_block = input("Study block lenght in minutes: ")
-short_break = input("Short break lenght in minutes: ")
-long_break = input("Long break lenght in minutes: ")
-study_block_num = int(input("Number of study blocks: "))
-print()
 
-start = input("start session? Y/N: ")
-if start == "Y":
-	repeat = True
-	while repeat == True:
-		int_study_block = int(study_block)
-		
-		for i in range(study_block_num - 1):
-			subprocess.run(["termdown", f"{study_block}m", "-T", "study"]) 
-			subprocess.run(["termdown", f"{short_break}m", "-T", "break"]) 
-		
-		subprocess.run(["termdown", f"{study_block}m", "-T", "study"]) 
-		subprocess.run(["termdown", f"{long_break}m", "-T", "break"]) 
-		
-		repeat_input = input("Repeat session? Y/N: ")
-		if repeat_input != "Y":
-			repeat = False
-			
+study = ask_number("Study block length in minutes: ")
+short_break = ask_number("Short break length in minutes: ")
+long_break = ask_number("Long break length in minutes: ")
+blocks = ask_number("Number of study blocks: ")
+
+answer = input("Start session? y/n: ")
+
+while answer.lower() == "y":
+    for i in range(blocks):
+        timer(study, "study")
+
+        if i == blocks - 1:
+            timer(long_break, "break")
+        else:
+            timer(short_break, "break")
+
+    answer = input("Repeat session? y/n: ")
